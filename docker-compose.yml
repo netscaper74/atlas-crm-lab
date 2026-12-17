@@ -1,0 +1,86 @@
+# Atlas CRM lab
+#
+#   docker compose watch
+#
+# starts MongoDB, PostgreSQL and the CRM app (http://localhost:3000), loads
+# the sample data on first start, and keeps watching your files: every time
+# you save a file in src/ the change is synced into the container and the
+# app restarts. Requires Docker Compose 2.23 or newer.
+#
+# Using a shared Atlas cluster instead of the local MongoDB?
+#   put ATLAS_URI=mongodb+srv://... and ATTENDEE=<your name> in .env
+services:
+  app:
+    build: .
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      MONGODB_URI: ${ATLAS_URI:-mongodb://mongodb:27017}
+      POSTGRES_URL: postgres://crm:crm@postgres:5432/crm
+      ATTENDEE: ${ATTENDEE:-}
+      SEED_CUSTOMERS: ${SEED_CUSTOMERS:-20000}
+      LAB_MODE: ${LAB_MODE:-lab}
+      AUTO_SEED: "true"
+      STATE_DIR: /app/state
+      IN_CONTAINER: "true"
+    volumes:
+      - lab-state:/app/state
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    develop:
+      watch:
+        # your lab code and the rest of the server: sync, then restart the app
+        - action: sync+restart
+          path: ./src
+          target: /app/src
+        - action: sync+restart
+          path: ./server.js
+          target: /app/server.js
+        # the web page: sync only (reload the browser)
+        - action: sync
+          path: ./public
+          target: /app/public
+        # new dependencies: rebuild the image
+        - action: rebuild
+          path: ./package.json
+
+  mongodb:
+    image: mongo:8.0
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  postgres:
+    image: postgres:16
+    # Room for large loads (SEED_CUSTOMERS up to 2,000,000): fewer checkpoints
+    # while loading, and shared memory for parallel index builds and queries
+    # (Docker's 64 MB default is too small for tables this size).
+    command: ["postgres", "-c", "max_wal_size=4GB", "-c", "maintenance_work_mem=512MB"]
+    shm_size: 1gb
+    environment:
+      POSTGRES_USER: crm
+      POSTGRES_PASSWORD: crm
+      POSTGRES_DB: crm
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crm -d crm"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mongo-data:
+  pg-data:
+  lab-state:

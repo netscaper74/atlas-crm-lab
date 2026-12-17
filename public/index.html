@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas CRM</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%232563eb%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22none%22 stroke=%22white%22 stroke-width=%223%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="side" id="side" aria-label="Main navigation">
+    <a class="brand" href="#/dashboard" aria-label="Atlas CRM home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="6.5"/><path d="M16 2v6M16 24v6M2 16h6M24 16h6"/></svg></span>
+      <span class="brand-name">Atlas<b>CRM</b></span>
+    </a>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-card" id="sideCard"></div>
+  </aside>
+
+  <div class="frame">
+    <header class="top">
+      <button class="icon-btn" id="menuBtn" aria-label="Collapse the menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <form class="search" id="searchForm" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="searchInput" type="search" placeholder="Search customers, or type a phone number" aria-label="Search customers or a phone number">
+        <kbd>⌘ K</kbd>
+      </form>
+      <div class="top-right">
+        <div class="engine" role="group" aria-label="Storage engine">
+          <button data-engine="sql"><i></i>PostgreSQL</button>
+          <button data-engine="mongo"><i></i>MongoDB</button>
+        </div>
+        <button class="setup-btn" id="setupBtn" aria-haspopup="dialog">Setup <span id="setupCount"></span></button>
+        <div class="menu-wrap">
+          <button class="plus-btn" id="plusBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Create"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="menu" id="plusMenu" role="menu" hidden>
+            <a role="menuitem" href="#/customers/new">New customer</a>
+            <a role="menuitem" href="#/leads">New lead</a>
+          </div>
+        </div>
+        <div class="menu-wrap">
+          <button class="user-btn" id="userBtn" aria-haspopup="menu" aria-expanded="false"><span class="avatar sm" id="userAvatar"></span><svg viewBox="0 0 24 24" class="chev"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="menu" id="userMenu" role="menu" hidden></div>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+
+  <section class="inspector" id="inspector" aria-label="Query inspector"></section>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="setup" id="setup" role="dialog" aria-modal="true" aria-labelledby="setupTitle" hidden></aside>
+  <div class="modal-wrap" id="modal" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

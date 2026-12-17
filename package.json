@@ -1,0 +1,22 @@
+{
+  "name": "atlas-crm-lab",
+  "version": "1.0.0",
+  "description": "Hands-on lab: the MongoDB document model vs. a relational schema, using a small CRM application",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node --watch server.js",
+    "demo": "node server.js --solution",
+    "seed": "node src/seed.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0",
+    "pg": "^8.13.1",
+    "pg-copy-streams": "^7.0.0"
+  }
+}
