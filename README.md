@@ -37,6 +37,7 @@ annual spend + UAE address).
 ## Quick start
 
 ```bash
+cp .env.example .env
 docker compose watch
 ```
 
